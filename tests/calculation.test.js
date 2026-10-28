@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cityLookup,countries,getScore,dialFraction} from '../dist/data.js';
+const lisbon=cityLookup.get('lisbon'),copenhagen=cityLookup.get('copenhagen');
+test('the same city is always 100, with and without rent',()=>{for(const city of cityLookup.values())for(const rent of [false,true])assert.equal(getScore(city,city,rent),100);});
+test('reversing cities gives reciprocal purchasing power',()=>{for(const city of cityLookup.values())for(const rent of [false,true])assert.ok(Math.abs(getScore(lisbon,city,rent)*getScore(city,lisbon,rent)-10000)<1e-8);});
+test('a more expensive destination reduces purchasing power',()=>{assert.ok(getScore(lisbon,copenhagen)<100);assert.ok(getScore(copenhagen,lisbon)>100);});
+test('user example gives 68 one way and about 147 the other',()=>{assert.equal(getScore(lisbon,copenhagen,true,{homeCost:68,destinationCost:100,rate:1}),68);assert.ok(Math.abs(getScore(copenhagen,lisbon,true,{homeCost:100,destinationCost:68,rate:1})-147.058823529)<1e-7);});
+test('local currency budgets apply exchange rates exactly once',()=>{assert.equal(getScore(cityLookup.get('sao-paulo'),lisbon,true,{homeCost:5000,destinationCost:1000,rate:.16}),80);});
+test('invalid custom inputs are rejected',()=>{for(const n of [0,-1,Infinity,NaN])assert.throws(()=>getScore(lisbon,copenhagen,true,{homeCost:100,destinationCost:n,rate:1}),RangeError);});
+test('dial puts 100 at noon and caps graphics without capping the score',()=>{assert.equal(dialFraction(0),0);assert.equal(dialFraction(100),.5);assert.equal(dialFraction(500),1);assert.equal(dialFraction(1000),1);assert.equal(dialFraction(-100),0);for(let n=0;n<500;n++)assert.ok(dialFraction(n+1)>dialFraction(n));assert.equal(getScore(lisbon,copenhagen,true,{homeCost:1000,destinationCost:100,rate:1}),1000);});
+test('all demonstration cities have valid costs and unique IDs',()=>{const ids=countries.flatMap(c=>c.cities.map(c=>c.id));assert.equal(new Set(ids).size,ids.length);for(const city of cityLookup.values()){assert.ok(city.living>0);assert.ok(city.rent>0);assert.match(city.country.currency,/^[A-Z]{3}$/);}});
