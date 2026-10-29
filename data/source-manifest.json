@@ -1,0 +1,57 @@
+{
+  "builtAt": "2026-10-29T10:22:58+00:00",
+  "counts": {
+    "countries": 206,
+    "locations": 33580,
+    "localLocations": 625,
+    "metroAreas": 386,
+    "japanCities": 52
+  },
+  "files": {
+    "geonames.zip": {
+      "url": "https://download.geonames.org/export/dump/cities15000.zip",
+      "sha256": "4791f2ff95b6788322ca8c5ff990189d43674532c96c502156d8ef1956cc112c",
+      "bytes": 3364260
+    },
+    "countries.txt": {
+      "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "sha256": "5c710efde90ee4cca15001c9f6a97ae7a74c7020b365504913ddc3afeb6d3671",
+      "bytes": 32115
+    },
+    "admin1.txt": {
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+      "bytes": 151571
+    },
+    "worldbank-2025.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PLI?format=json&date=2025&per_page=1000",
+      "sha256": "9cbfba0fc55aa30588c070987bc1dc7b2e4cac585e2f726943ce43d184e62ac5",
+      "bytes": 70076
+    },
+    "worldbank-2024.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PLI?format=json&date=2024&per_page=1000",
+      "sha256": "c8a02bb478ffa2a4c5320efa611c457ccf5c37f1595e3ca08a10da77642f9dba",
+      "bytes": 70134
+    },
+    "worldbank-2021.json": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PLI?format=json&date=2021&per_page=1000",
+      "sha256": "a9cb5086a70cb719e287e52189b32a99fd193c37e4b47208867d9de51a228a5e",
+      "bytes": 70537
+    },
+    "oecd.csv": {
+      "url": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PPP_M@DF_PP_CPL_M,1.0/.M....?startPeriod=2026-01&format=csvfile",
+      "sha256": "9a672eee824648dd1867222188d37ade9b98b37b445c1d2575383ce7e2022261",
+      "bytes": 107710
+    },
+    "bea.zip": {
+      "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
+      "sha256": "5dbf2e6ac2af222cc9abc205586c9b480344d89392752eb689c3ec823a34c83e",
+      "bytes": 146479
+    },
+    "japan.xls": {
+      "url": "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4&statInfId=000040506879",
+      "sha256": "4929c579bfacc55b6ec5965db4e4dd7c299f131176efb3bac3d1786d57760b7b",
+      "bytes": 88064
+    }
+  }
+}

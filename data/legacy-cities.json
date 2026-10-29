@@ -1,0 +1,462 @@
+[
+  {
+    "id": "buenos-aires",
+    "name": "Buenos Aires",
+    "country": "AR"
+  },
+  {
+    "id": "cordoba",
+    "name": "Córdoba",
+    "country": "AR"
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "country": "AU"
+  },
+  {
+    "id": "melbourne",
+    "name": "Melbourne",
+    "country": "AU"
+  },
+  {
+    "id": "brisbane",
+    "name": "Brisbane",
+    "country": "AU"
+  },
+  {
+    "id": "vienna",
+    "name": "Vienna",
+    "country": "AT"
+  },
+  {
+    "id": "brussels",
+    "name": "Brussels",
+    "country": "BE"
+  },
+  {
+    "id": "sao-paulo",
+    "name": "São Paulo",
+    "country": "BR"
+  },
+  {
+    "id": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "country": "BR"
+  },
+  {
+    "id": "curitiba",
+    "name": "Curitiba",
+    "country": "BR"
+  },
+  {
+    "id": "florianopolis",
+    "name": "Florianópolis",
+    "country": "BR"
+  },
+  {
+    "id": "toronto",
+    "name": "Toronto",
+    "country": "CA"
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "country": "CA"
+  },
+  {
+    "id": "montreal",
+    "name": "Montreal",
+    "country": "CA"
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "country": "CL"
+  },
+  {
+    "id": "shanghai",
+    "name": "Shanghai",
+    "country": "CN"
+  },
+  {
+    "id": "beijing",
+    "name": "Beijing",
+    "country": "CN"
+  },
+  {
+    "id": "bogota",
+    "name": "Bogotá",
+    "country": "CO"
+  },
+  {
+    "id": "medellin",
+    "name": "Medellín",
+    "country": "CO"
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "country": "CZ"
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "country": "DK"
+  },
+  {
+    "id": "aarhus",
+    "name": "Aarhus",
+    "country": "DK"
+  },
+  {
+    "id": "cairo",
+    "name": "Cairo",
+    "country": "EG"
+  },
+  {
+    "id": "helsinki",
+    "name": "Helsinki",
+    "country": "FI"
+  },
+  {
+    "id": "paris",
+    "name": "Paris",
+    "country": "FR"
+  },
+  {
+    "id": "lyon",
+    "name": "Lyon",
+    "country": "FR"
+  },
+  {
+    "id": "marseille",
+    "name": "Marseille",
+    "country": "FR"
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "country": "DE"
+  },
+  {
+    "id": "munich",
+    "name": "Munich",
+    "country": "DE"
+  },
+  {
+    "id": "hamburg",
+    "name": "Hamburg",
+    "country": "DE"
+  },
+  {
+    "id": "athens",
+    "name": "Athens",
+    "country": "GR"
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest",
+    "country": "HU"
+  },
+  {
+    "id": "mumbai",
+    "name": "Mumbai",
+    "country": "IN"
+  },
+  {
+    "id": "bengaluru",
+    "name": "Bengaluru",
+    "country": "IN"
+  },
+  {
+    "id": "new-delhi",
+    "name": "New Delhi",
+    "country": "IN"
+  },
+  {
+    "id": "jakarta",
+    "name": "Jakarta",
+    "country": "ID"
+  },
+  {
+    "id": "bali",
+    "name": "Bali",
+    "country": "ID"
+  },
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "country": "IE"
+  },
+  {
+    "id": "rome",
+    "name": "Rome",
+    "country": "IT"
+  },
+  {
+    "id": "milan",
+    "name": "Milan",
+    "country": "IT"
+  },
+  {
+    "id": "florence",
+    "name": "Florence",
+    "country": "IT"
+  },
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "country": "JP"
+  },
+  {
+    "id": "osaka",
+    "name": "Osaka",
+    "country": "JP"
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "country": "JP"
+  },
+  {
+    "id": "kuala-lumpur",
+    "name": "Kuala Lumpur",
+    "country": "MY"
+  },
+  {
+    "id": "penang",
+    "name": "Penang",
+    "country": "MY"
+  },
+  {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "country": "MX"
+  },
+  {
+    "id": "guadalajara",
+    "name": "Guadalajara",
+    "country": "MX"
+  },
+  {
+    "id": "marrakesh",
+    "name": "Marrakesh",
+    "country": "MA"
+  },
+  {
+    "id": "casablanca",
+    "name": "Casablanca",
+    "country": "MA"
+  },
+  {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "country": "NL"
+  },
+  {
+    "id": "rotterdam",
+    "name": "Rotterdam",
+    "country": "NL"
+  },
+  {
+    "id": "auckland",
+    "name": "Auckland",
+    "country": "NZ"
+  },
+  {
+    "id": "oslo",
+    "name": "Oslo",
+    "country": "NO"
+  },
+  {
+    "id": "manila",
+    "name": "Manila",
+    "country": "PH"
+  },
+  {
+    "id": "cebu",
+    "name": "Cebu",
+    "country": "PH"
+  },
+  {
+    "id": "warsaw",
+    "name": "Warsaw",
+    "country": "PL"
+  },
+  {
+    "id": "krakow",
+    "name": "Kraków",
+    "country": "PL"
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "country": "PT"
+  },
+  {
+    "id": "porto",
+    "name": "Porto",
+    "country": "PT"
+  },
+  {
+    "id": "funchal",
+    "name": "Funchal",
+    "country": "PT"
+  },
+  {
+    "id": "braga",
+    "name": "Braga",
+    "country": "PT"
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "country": "SG"
+  },
+  {
+    "id": "cape-town",
+    "name": "Cape Town",
+    "country": "ZA"
+  },
+  {
+    "id": "johannesburg",
+    "name": "Johannesburg",
+    "country": "ZA"
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "country": "KR"
+  },
+  {
+    "id": "busan",
+    "name": "Busan",
+    "country": "KR"
+  },
+  {
+    "id": "barcelona",
+    "name": "Barcelona",
+    "country": "ES"
+  },
+  {
+    "id": "madrid",
+    "name": "Madrid",
+    "country": "ES"
+  },
+  {
+    "id": "valencia",
+    "name": "Valencia",
+    "country": "ES"
+  },
+  {
+    "id": "stockholm",
+    "name": "Stockholm",
+    "country": "SE"
+  },
+  {
+    "id": "zurich",
+    "name": "Zurich",
+    "country": "CH"
+  },
+  {
+    "id": "geneva",
+    "name": "Geneva",
+    "country": "CH"
+  },
+  {
+    "id": "bangkok",
+    "name": "Bangkok",
+    "country": "TH"
+  },
+  {
+    "id": "chiang-mai",
+    "name": "Chiang Mai",
+    "country": "TH"
+  },
+  {
+    "id": "phuket",
+    "name": "Phuket",
+    "country": "TH"
+  },
+  {
+    "id": "istanbul",
+    "name": "Istanbul",
+    "country": "TR"
+  },
+  {
+    "id": "ankara",
+    "name": "Ankara",
+    "country": "TR"
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "country": "AE"
+  },
+  {
+    "id": "abu-dhabi",
+    "name": "Abu Dhabi",
+    "country": "AE"
+  },
+  {
+    "id": "london",
+    "name": "London",
+    "country": "GB"
+  },
+  {
+    "id": "manchester",
+    "name": "Manchester",
+    "country": "GB"
+  },
+  {
+    "id": "edinburgh",
+    "name": "Edinburgh",
+    "country": "GB"
+  },
+  {
+    "id": "new-york",
+    "name": "New York",
+    "country": "US"
+  },
+  {
+    "id": "san-francisco",
+    "name": "San Francisco",
+    "country": "US"
+  },
+  {
+    "id": "los-angeles",
+    "name": "Los Angeles",
+    "country": "US"
+  },
+  {
+    "id": "chicago",
+    "name": "Chicago",
+    "country": "US"
+  },
+  {
+    "id": "austin",
+    "name": "Austin",
+    "country": "US"
+  },
+  {
+    "id": "miami",
+    "name": "Miami",
+    "country": "US"
+  },
+  {
+    "id": "ho-chi-minh-city",
+    "name": "Ho Chi Minh City",
+    "country": "VN"
+  },
+  {
+    "id": "hanoi",
+    "name": "Hanoi",
+    "country": "VN"
+  },
+  {
+    "id": "da-nang",
+    "name": "Da Nang",
+    "country": "VN"
+  }
+]
