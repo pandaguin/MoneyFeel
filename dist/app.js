@@ -1,4 +1,4 @@
-import {countries,cityLookup,compare,dialFraction,resolveCityId,sources,coverage,snapshotDate} from './data.js';
+import {countries,cityLookup,compare,dialFraction,resolveCityId,sources,coverage,snapshotDate} from './data.js?v=city2';
 const $=id=>document.getElementById(id);
 const countryById=new Map(countries.map(c=>[c.id,c]));
 const query=new URLSearchParams(location.search);
@@ -6,9 +6,9 @@ const state={home:resolveCityId(query.get('from'))??resolveCityId('sao-paulo'),d
 const initialAmount=Number(query.get('amount'));if(initialAmount>0&&initialAmount<=1e12)state.amount=initialAmount;
 $('include-rent').checked=state.rent;$('amount').value=state.amount;
 const num=n=>n.toLocaleString('en-US');
-$('coverage-summary').textContent=`${num(coverage.locations)} places · ${num(coverage.countries)} countries & territories · ${num(coverage.localLocations)} places with city or metro indices`;
+$('coverage-summary').textContent=`${num(coverage.locations)} places · ${num(coverage.countries)} countries & territories · ${num(coverage.localLocations)} with city or metro data`;
 $('coverage-count').textContent=`${num(coverage.locations)} places in ${num(coverage.countries)} countries & territories`;
-$('local-count').textContent=`${num(coverage.localLocations)} locations with local indices (${coverage.metroAreas} US metro areas and ${coverage.japanCities} Japanese city survey areas)`;
+$('local-count').textContent=`${num(coverage.officialLocalLocations)} locations with official city/metro observations, ${coverage.cityEstimates} published city estimates, and ${coverage.regionalLocations} regional locations (these groups overlap)`;
 $('snapshot-date').textContent=snapshotDate;
 const svgNS='http://www.w3.org/2000/svg';
 function point(fraction,radius=174){const angle=(-225+270*fraction)*Math.PI/180;return {x:270+radius*Math.cos(angle),y:236+radius*Math.sin(angle)};}
@@ -17,7 +17,7 @@ function svgElement(tag,attrs){const el=document.createElementNS(svgNS,tag);for(
 $('dial-track').setAttribute('d',arc(1));
 for(let i=0;i<=60;i++){const major=i%15===0,a=point(i/60,major?147:152),b=point(i/60,major?158:157);$('dial-ticks').append(svgElement('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?'#a6a398':'#d4d2cc','stroke-width':major?1.3:.8}));}
 for(const value of [0,50,100,300,500]){const p=point(dialFraction(value),209),text=svgElement('text',{x:p.x,y:p.y+4,'text-anchor':'middle',fill:value===100?'#6e775c':'#a5a598','font-family':'DM Sans, sans-serif','font-size':value===100?12:11,'font-weight':value===100?600:400});text.textContent=value;$('dial-labels').append(text);}
-function cityLabel(city){return `${city.name}${city.region?', '+city.region:''}${city.local?' · local data':''}`;}
+function cityLabel(city){return `${city.name}${city.region?', '+city.region:''}${city.local||city.observations?.some(o=>o.scope==='city')?' · city / metro data':city.budget?' · city estimate':city.observations?.length?' · regional data':''}`;}
 for(const prefix of ['origin','destination'])for(const c of countries)$(prefix+'-country').add(new Option(`${c.name} (${num(c.cities.length)})`,c.id));
 function populateCities(prefix,selectedId,clearSearch=true){
  const city=cityLookup.get(selectedId),country=city.country;$(prefix+'-country').value=country.id;$(prefix+'-flag').textContent=country.flag;
@@ -52,20 +52,17 @@ function renderEvidence(){
  $('evidence-cards').replaceChildren();$('route-source-details').replaceChildren();
  for(const [index,side] of result.sides.entries()){
   const card=document.createElement('div');card.className='evidence-card';const city=document.createElement('strong');city.textContent=side.city;const summary=document.createElement('span');
-  summary.textContent=result.kind==='unavailable'?'No comparable data':result.kind==='custom'?'Your monthly budget':result.kind==='identity'?'Same-location reference':side.local?`${side.local.scope==='metro'?'Metro':'City'} index · ${side.local.period}`:`${side.country} average · ${side.period??'—'}`;card.append(city,summary);$('evidence-cards').append(card);
-  const detail=document.createElement('section');detail.className='route-source-detail';const title=document.createElement('h3');title.textContent=`${index?'Destination':'Home'}: ${side.city}`;detail.append(title);const p=document.createElement('p');
-  if(result.kind==='unavailable')p.textContent='No compatible price data is used for this housing setting. No score is calculated. Include rent or supply your own comparable budgets.';
-  else if(result.kind==='custom')p.textContent='Your own matched budget and exchange rate. No published prices are used.';
-  else if(result.kind==='identity')p.textContent='Same-location comparison: the score is 100 by definition.';
-  else{if(side.source){addLink(p,sources[side.source].name,sources[side.source].url);p.append(document.createTextNode(` · ${side.period}. `));}
-   if(side.local){if(side.source!==side.local.source){p.append(document.createTextNode('Local adjustment: '));addLink(p,sources[side.local.source].name,sources[side.local.source].url);}p.append(document.createTextNode(` ${side.local.area} · ${side.local.period}. Official local index ${side.local[state.rent?'all':'withoutRent']} (national average = 100). `));}
-   else p.append(document.createTextNode('No city price survey is applied. The selected city uses its national average. '));
-   if(side.countryValue!==null)p.append(document.createTextNode(`National consumer price level: ${side.countryValue.toFixed(2)} (US = 100). `));
-  }detail.append(p);$('route-source-details').append(detail);
+  summary.textContent=result.kind==='unavailable'?'No comparable data':result.kind==='custom'?'Your monthly budget':result.kind==='identity'?'Same-location reference':`${side.scope==='country'?side.country+' average':side.label} · ${side.period??'—'}`;card.append(city,summary);$('evidence-cards').append(card);
+  const section=document.createElement('section');section.className='route-source-detail';const title=document.createElement('h3');title.textContent=`${index?'Destination':'Home'}: ${side.city}`;section.append(title);
+  if(['unavailable','custom','identity'].includes(result.kind)){const p=document.createElement('p');p.textContent=result.kind==='unavailable'?'No compatible source pair is used for this housing setting. No score is calculated.':result.kind==='custom'?'Your own matched budget and exchange rate; no published prices are used.':'Same-location comparison: 100 by definition.';section.append(p);}
+  else for(const observation of side.details){const p=document.createElement('p');addLink(p,sources[observation.source].name,sources[observation.source].url);p.append(document.createTextNode(` · ${observation.period}. ${observation.area}. ${observation.value.toLocaleString('en-US',{maximumFractionDigits:3})} ${observation.unit} (${observation.baseline}). ${observation.note}`));section.append(p);}
+  $('route-source-details').append(section);
  }
- $('rent-availability').textContent=result.kind==='custom'?'Using your own budgets for the selected housing setting.':!state.rent&&state.score===null?'Rent-free figures are missing for this route.':state.home===state.destination||(cityLookup.get(state.home).local?.source==='japan'&&cityLookup.get(state.destination).local?.source==='japan')?'A rent-free comparison is available for this route.':'Rent-free figures may be unavailable. No housing share is guessed.';
+ const without=compare(cityLookup.get(state.home),cityLookup.get(state.destination),false,state.custom.get(`${state.home}|${state.destination}|false`));
+ $('rent-availability').textContent=result.kind==='custom'?'Using your own budgets for the selected housing setting.':without.score!==null?'A rent-free comparison is available for this route.':'No compatible rent-free figures for this route. No housing share is guessed.';
  $('restore-rent').hidden=state.rent||state.score!==null;
 }
+
 function calculate(animate=true){
  const home=cityLookup.get(state.home),destination=cityLookup.get(state.destination);state.result=compare(home,destination,state.rent,currentCustom());state.score=state.result.score;$('result-panel').setAttribute('aria-busy',String(animate&&state.score!==null));
  const route=$('route-label');route.replaceChildren();for(const [index,city] of [home,destination].entries()){if(index){const arrow=document.createElement('span');arrow.textContent='→';arrow.className='route-arrow';route.append(arrow);}const flag=document.createElement('span');flag.textContent=city.country.flag;flag.setAttribute('aria-hidden','true');const name=document.createElement('strong');name.textContent=city.name;route.append(flag,name);}
@@ -94,5 +91,5 @@ $('custom-form').addEventListener('submit',event=>{event.preventDefault();const 
 $('reset-data').addEventListener('click',()=>{state.custom.delete(key());state.custom.delete(key(state.destination,state.home));$('data-dialog').close();calculate();});
 $('share-button').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('share-status').textContent=currentCustom()?'Link copied. Shared links use published data, not your private budgets.':'Comparison link copied.';}catch{const label=document.createElement('label');label.textContent='Copy this comparison link:';const input=document.createElement('input');input.value=location.href;input.readOnly=true;input.setAttribute('aria-label','Comparison link');label.append(input);$('share-status').replaceChildren(label);input.focus();input.select();}});
 document.querySelectorAll('[data-route]').forEach(button=>button.addEventListener('click',()=>{const [home,destination]=button.dataset.route.split(',').map(resolveCityId);if(!home||!destination)return;state.home=home;state.destination=destination;state.rent=true;$('include-rent').checked=true;populateCities('origin',state.home);populateCities('destination',state.destination);calculate();document.querySelector('.calculator').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}));
-for(const source of Object.values(sources)){const item=document.createElement('section');item.className='source-item';const heading=document.createElement('h3');addLink(heading,source.name,source.url);const p=document.createElement('p');p.textContent=source.note;const license=document.createElement('p');license.className='small-print';addLink(license,source.license,source.licenseUrl);item.append(heading,p,license);$('source-register').append(item);}
+for(const source of Object.values(sources)){const item=document.createElement('section');item.className='source-item';const heading=document.createElement('h3');addLink(heading,source.name,source.url);const p=document.createElement('p');p.textContent=source.note+(source.attribution?' '+source.attribution:'');const license=document.createElement('p');license.className='small-print';addLink(license,source.license,source.licenseUrl);item.append(heading,p,license);if(source.upstreams){for(const upstream of source.upstreams){const line=document.createElement('p');line.className='small-print';line.textContent=upstream.attribution+' · '+upstream.license.name;addLink(line,' Upstream source ↗',upstream.url);item.append(line);}}$('source-register').append(item);}
 calculate();

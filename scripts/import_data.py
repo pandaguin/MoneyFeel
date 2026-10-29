@@ -195,3 +195,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import sys
+    subprocess.run([sys.executable, str(ROOT/'scripts'/'expand_data.py')], check=True)

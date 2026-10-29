@@ -1,11 +1,18 @@
 {
-  "builtAt": "2026-10-29T10:22:58+00:00",
+  "builtAt": "2026-10-29T11:10:47+00:00",
   "counts": {
-    "countries": 206,
-    "locations": 33580,
-    "localLocations": 625,
+    "countries": 207,
+    "locations": 33771,
+    "localLocations": 920,
     "metroAreas": 386,
-    "japanCities": 52
+    "japanCities": 52,
+    "officialLocalLocations": 670,
+    "cityEstimates": 317,
+    "regionalLocations": 479,
+    "vietnamRegions": 34,
+    "malaysiaDistricts": 165,
+    "malaysiaCities": 14,
+    "eurostatCities": 32
   },
   "files": {
     "geonames.zip": {
@@ -53,5 +60,28 @@
       "sha256": "4929c579bfacc55b6ec5965db4e4dd7c299f131176efb3bac3d1786d57760b7b",
       "bytes": 88064
     }
+  },
+  "reviewedInputs": {
+    "vietnam-scoli-2025.json": {
+      "sha256": "2f56662ff98b0adcbe6fe084ee83e31ae67fcd3f6502712a59e794536e54fbe5",
+      "bytes": 16789
+    },
+    "eurostat-duty-stations.json": {
+      "sha256": "015306d2299129b7ed3af588d0c09cc8673c30d3d3c03eb23189536716ea6b30",
+      "bytes": 11757
+    },
+    "nostos-city-costs.json": {
+      "sha256": "38599f101ce80c6329cb84cffb1c5dc86b4093968f99f64ce95a8b79322e2477",
+      "bytes": 370231
+    },
+    "malaysia-pakw-2024.json": {
+      "sha256": "93d93f35d2caccbf28afc1595561ee8db9290d9a085716f403b0a0be3160c40a",
+      "bytes": 58227
+    }
+  },
+  "excludedSources": {
+    "germany": "IW digital redistribution rights unresolved; research-only extraction, not published.",
+    "icsc": "Published terms restrict redistribution and derivative works; no imported observations.",
+    "eurostat-other": "Non-EU/EFTA rows excluded due commercial-reuse exception."
   }
 }
