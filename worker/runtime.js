@@ -4,7 +4,7 @@ const LIVE_KEY='moneyfeel/catalog-v1.json';
 const apiJson=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 async function readLive(env){if(!env.BUCKET)throw new Error('Persistent data storage is unavailable');const saved=await env.BUCKET.get(LIVE_KEY);return {data:saved?await saved.json():structuredClone(BASELINE),etag:saved?.etag??null};}
 async function commitLive(env,previous,next){
- const condition=new Headers(previous.etag?{'If-Match':previous.etag}:{'If-None-Match':'*'});
+ const condition=previous.etag?{etagMatches:previous.etag}:new Headers({'If-None-Match':'*'});
  const saved=await env.BUCKET.put(LIVE_KEY,JSON.stringify(next),{onlyIf:condition,httpMetadata:{contentType:'application/json'}});if(!saved)throw new Error('Another update completed first. Read the latest state and retry.');
  await env.BUCKET.put('moneyfeel/previous-v1.json',JSON.stringify(previous.data),{httpMetadata:{contentType:'application/json'}});
  return saved.etag;
