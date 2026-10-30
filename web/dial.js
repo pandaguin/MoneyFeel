@@ -1,0 +1,3 @@
+export const DIAL_COLORS=[{value:0,color:'#712b40'},{value:100,color:'#a68bd5'},{value:200,color:'#579cd5'},{value:300,color:'#72bd9c'},{value:400,color:'#8fd1a7'},{value:500,color:'#b0dfb2'}];
+export function dialColor(value){const n=Math.max(0,Math.min(500,value));const upper=DIAL_COLORS.findIndex(s=>s.value>=n);if(upper<=0)return DIAL_COLORS[0].color;const a=DIAL_COLORS[upper-1],b=DIAL_COLORS[upper],f=(n-a.value)/(b.value-a.value);const rgb=[1,3,5].map(i=>Math.round(parseInt(a.color.slice(i,i+2),16)*(1-f)+parseInt(b.color.slice(i,i+2),16)*f));return '#'+rgb.map(c=>c.toString(16).padStart(2,'0')).join('');}
+export const dialValue=f=>f<=.5?Math.max(0,f)*200:100+(Math.min(1,f)-.5)*800;

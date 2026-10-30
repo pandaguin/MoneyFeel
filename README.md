@@ -1,8 +1,8 @@
 # MoneyFeel
 
-A responsive purchasing power calculator using attributed official observations and published city estimates. Buildless HTML, CSS and JavaScript; no frontend dependencies or API keys.
+A responsive purchasing power calculator using attributed official observations and published city estimates. HTML, CSS and JavaScript frontend with a hosted data updater. No frontend dependencies or paid data API keys.
 
-Run `npm start` and open http://127.0.0.1:4173. Run `npm test` for calculations, source selection, geography, coverage and missing-data behavior.
+Run `npm start` and open http://127.0.0.1:4231. `npm run build` packages the hosted runtime. Run `npm test` for calculations, source selection, geography, coverage and missing-data behavior.
 
 ## Coverage
 
@@ -24,7 +24,7 @@ Custom budgets use home cost × destination currency units per home unit ÷ dest
 
 ## Provenance and refresh
 
-`dist/catalog.js` is generated. `data/source-manifest.json` records raw and reviewed-input hashes, source URLs, coverage and excluded sources. `data/sources/` stores reviewed inputs. Licenses and attribution appear in the data dialog. See [expanded source audit](docs/expanded-sources.md) for methods and limitations.
+`web/catalog.js` is generated. `data/source-manifest.json` records raw and reviewed-input hashes, source URLs, coverage and excluded sources. `data/sources/` stores reviewed inputs. Licenses and attribution appear in the data dialog. See [expanded source audit](docs/expanded-sources.md) for methods and limitations.
 
 The base importer needs Python 3.9+ and xlrd. Country extractors use pdfplumber (Malaysia) and openpyxl (Vietnam). Run:
 
@@ -33,10 +33,12 @@ python3 scripts/refresh_city_sources.py --fetch --input-dir data/raw
 python3 scripts/import_data.py --fetch --input-dir data/raw
 ```
 
-The second command builds the base and merges reviewed city inputs. To replace Malaysia or Vietnam inputs, download the pinned edition and run its extractor with `--input FILE --output data/sources/FILE.json`, then review its source audit. Dataset editions and table layouts are pinned; review before adopting a new release. Do not treat a retrieval date as a survey date. No automatic refresh schedule is configured.
+The second command builds the base and merges reviewed city inputs. To replace Malaysia or Vietnam inputs, download the pinned edition and run its extractor with `--input FILE --output data/sources/FILE.json`, then review its source audit. Dataset editions and table layouts are pinned; review before adopting a new release. Do not treat a retrieval date as a survey date. Automatic updates use the saved hosted workflow in `docs/automatic-updates.md`. A linked cloud schedule calls authenticated Site tools, persists validated prices in R2, and reads back the result. Routine refreshes do not republish. Source dates remain distinct from check dates; failures retain the last usable observations.
 
 Germany IW and UN ICSC observations were researched but are not published because digital redistribution rights are unresolved or restricted. No Numbeo data is included. Numbeo combines user submissions and manually collected prices; its source links do not identify a single reusable global free database. See its [methodology](https://www.numbeo.com/common/motivation_and_methodology.jsp).
 
 ## Deployment
 
-Static assets are in `dist/`; site identity and configuration are in `.openai/hosting.json`.
+Frontend source is in `web/`, updater adapters and HTTP/MCP endpoints in `worker/`. The build embeds frontend assets and the baseline fallback into `dist/server/index.js`. `.openai/hosting.json` declares the existing private Site, R2 binding and MCP capability.
+
+Writers rely on the existing owner-private Sites access boundary. Do not change this Site to public without adding independent owner authorization to its write operations. Site service tokens are acquired at run time and are never stored in source, prompts or browser code.

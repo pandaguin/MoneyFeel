@@ -1,6 +1,10 @@
 {
   "project_id": "appgprj_6ae23ff0a2d08191b562d7a9e1a4b448",
-  "static": {
-    "directory": "dist"
-  }
+  "d1": null,
+  "r2": {
+    "binding": "BUCKET"
+  },
+  "capabilities": [
+    "mcp"
+  ]
 }

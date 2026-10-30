@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {cityLookup,countries,findCity,compare,getScore,dialFraction,coverage,sources} from '../dist/data.js';
+import {cityLookup,countries,findCity,compare,getScore,dialFraction,coverage,sources} from '../web/data.js';
 const lisbon=findCity('lisbon'),copenhagen=findCity('copenhagen');
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const city=(cc,name)=>[...cityLookup.values()].find(c=>c.country.id===cc&&c.name===name);

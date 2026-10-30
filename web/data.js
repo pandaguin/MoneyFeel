@@ -1,5 +1,5 @@
-import catalog from './catalog.js?v=city2';
-export const sources=catalog.sources,coverage=catalog.counts,snapshotDate=catalog.builtAt.slice(0,10);
+import catalog from './catalog.js?v=navy1';
+export const sources=catalog.sources,coverage=catalog.counts,snapshotDate=catalog.builtAt.slice(0,10),refreshStatus=catalog.refreshStatus??{};
 export const countries=catalog.countries.map(country=>({...country,flag:String.fromCodePoint(...[...country.id].map(c=>127397+c.charCodeAt())),symbol:new Intl.NumberFormat('en-US',{style:'currency',currency:country.currency,currencyDisplay:'narrowSymbol'}).formatToParts(0).find(p=>p.type==='currency')?.value??country.currency}));
 export const cityLookup=new Map(countries.flatMap(country=>country.cities.map(city=>[city.id,{...city,country}])));
 export function resolveCityId(id){return catalog.aliases[id]??(cityLookup.has(id)?id:null);}
@@ -24,7 +24,7 @@ const providerNotes={
  japan:'Both locations use the same official Japanese city price survey. Tokyo represents the ward area; imputed owner-occupied rents are excluded.',
  eurostat:'Official city comparison for an international-staff spending basket, with Brussels as reference. It is not an average resident budget. Eurostat is not responsible for MoneyFeel calculations.',
  malaysia:'Published single-person decent-living expenditure requirements for Malaysian citizen households. This is a living-standard basket, not a pure identical-goods price index. City and district observations have different boundaries.',
- vietnam:'Official 2025 province/municipality price indices, Hanoi = 100. These are regional proxies for cities, using the merged 2025 boundaries.'
+ vietnam:'Official province/municipality price indices, Hanoi = 100. These are regional proxies for cities, using the merged 2025 boundaries.'
 };
 function budgetFor(city,includeRent){
  const field=includeRent?'all':'withoutRent';

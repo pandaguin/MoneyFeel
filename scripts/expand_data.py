@@ -9,7 +9,7 @@ DIR=ROOT/'data'/'sources'
 def norm(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 def read(name):return json.loads((DIR/name).read_text())
 def main():
- path=ROOT/'dist'/'catalog.js';text=path.read_text();p=json.loads(text.split('export default ',1)[1].rstrip().removesuffix(';'));cs={c['id']:c for c in p['countries']}
+ path=ROOT/'web'/'catalog.js';text=path.read_text();p=json.loads(text.split('export default ',1)[1].rstrip().removesuffix(';'));cs={c['id']:c for c in p['countries']}
  def match(cc,name,slug=None):
   if slug in p['aliases']:
    return next((c for c in cs[cc]['cities'] if c['id']==p['aliases'][slug]),None)

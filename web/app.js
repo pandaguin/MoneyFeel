@@ -1,4 +1,5 @@
-import {countries,cityLookup,compare,dialFraction,resolveCityId,sources,coverage,snapshotDate} from './data.js?v=city2';
+import {countries,cityLookup,compare,dialFraction,resolveCityId,sources,coverage,snapshotDate,refreshStatus} from './data.js?v=navy1';
+import {dialColor,dialValue} from './dial.js?v=navy1';
 const $=id=>document.getElementById(id);
 const countryById=new Map(countries.map(c=>[c.id,c]));
 const query=new URLSearchParams(location.search);
@@ -15,10 +16,17 @@ function point(fraction,radius=174){const angle=(-225+270*fraction)*Math.PI/180;
 function arc(fraction){const start=point(0),end=point(Math.max(.00001,fraction));return `M${start.x} ${start.y} A174 174 0 ${fraction>2/3?1:0} 1 ${end.x} ${end.y}`;}
 function svgElement(tag,attrs){const el=document.createElementNS(svgNS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);return el;}
 $('dial-track').setAttribute('d',arc(1));
-for(let i=0;i<=60;i++){const major=i%15===0,a=point(i/60,major?147:152),b=point(i/60,major?158:157);$('dial-ticks').append(svgElement('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?'#a6a398':'#d4d2cc','stroke-width':major?1.3:.8}));}
-for(const value of [0,50,100,300,500]){const p=point(dialFraction(value),209),text=svgElement('text',{x:p.x,y:p.y+4,'text-anchor':'middle',fill:value===100?'#6e775c':'#a5a598','font-family':'DM Sans, sans-serif','font-size':value===100?12:11,'font-weight':value===100?600:400});text.textContent=value;$('dial-labels').append(text);}
-function cityLabel(city){return `${city.name}${city.region?', '+city.region:''}${city.local||city.observations?.some(o=>o.scope==='city')?' · city / metro data':city.budget?' · city estimate':city.observations?.length?' · regional data':''}`;}
-for(const prefix of ['origin','destination'])for(const c of countries)$(prefix+'-country').add(new Option(`${c.name} (${num(c.cities.length)})`,c.id));
+for(let i=0;i<240;i++){const a=point(i/240),b=point((i+1)/240),d=`M${a.x} ${a.y} A174 174 0 0 1 ${b.x} ${b.y}`,color=dialColor(dialValue((i+.5)/240));for(const id of ['dial-spectrum','dial-colors'])$(id).append(svgElement('path',{d,fill:'none',stroke:color,'stroke-width':20,'stroke-linecap':'round'}));}
+for(let i=0;i<=60;i++){const major=i%10===0,a=point(i/60,major?148:152),b=point(i/60,158);$('dial-ticks').append(svgElement('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:major?'#7396a6':'#3b5a70','stroke-width':major?1.3:.8}));}
+for(const value of [0,50,100,200,300,400,500]){const p=point(dialFraction(value),210),text=svgElement('text',{x:p.x,y:p.y+4,'text-anchor':'middle',fill:value===100?'#c4a9e8':'#91b5bd','font-family':'DM Sans, sans-serif','font-size':value===100?13:11,'font-weight':value===100?600:400});text.textContent=value;$('dial-labels').append(text);}
+const checked=refreshStatus.checkedAt;const checkedDate=checked?new Date(checked).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):snapshotDate;
+$('last-checked').textContent=checked?`Data checked ${checkedDate}`:`Data snapshot ${checkedDate}`;
+$('refresh-details').textContent=checked?`Last automatic source check: ${new Date(checked).toLocaleString('en-GB')}. ${refreshStatus.status==='partial'?'Some sources could not be refreshed; their last usable observations are retained.':'Observation dates remain shown for each source.'}`:'The current dataset is a verified snapshot. Automatic checks retain existing observations if a source is unavailable or incomplete.';
+if(refreshStatus.status==='partial')document.querySelector('.freshness').classList.add('needs-review');
+for(const [id,report] of Object.entries(refreshStatus.providers??{})){const item=document.createElement('li');item.textContent=`${sources[id]?.name??id}: ${report.status==='ok'?'checked':report.status==='unchanged'?'no newer verified data':report.status==='needs-review'?'review needed':'check failed'}${report.period?' · '+report.period:''}${report.notes?' — '+report.notes:''}${report.error?' — '+report.error:''}`;$('source-checks').append(item);}
+
+function cityLabel(city){const normalize=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return `${city.name}${city.region&&normalize(city.region)!==normalize(city.name)?', '+city.region:''}`;}
+for(const prefix of ['origin','destination'])for(const c of countries)$(prefix+'-country').add(new Option(c.name,c.id));
 function populateCities(prefix,selectedId,clearSearch=true){
  const city=cityLookup.get(selectedId),country=city.country;$(prefix+'-country').value=country.id;$(prefix+'-flag').textContent=country.flag;
  if(clearSearch)$(prefix+'-search').value='';
@@ -35,8 +43,8 @@ function currentCustom(){return state.custom.get(key());}
 function money(amount,currency){return new Intl.NumberFormat('en-US',{style:'currency',currency,currencyDisplay:'narrowSymbol',maximumFractionDigits:amount>=1e6?0:2,minimumFractionDigits:0}).format(amount);}
 function scoreLabel(score){if(score===null)return 'No reliable comparison';if(Math.abs(score-100)<.05)return 'Same estimated buying power';return `${Math.abs(score-100).toLocaleString('en-US',{maximumFractionDigits:0})}% ${score>100?'more':'less'} purchasing power`;}
 function updateURL(){history.replaceState(null,'',`${location.pathname}?${new URLSearchParams({from:state.home,to:state.destination,amount:String(state.amount),rent:state.rent?'1':'0'})}`);}
-function paintDial(value){state.displayScore=value;const fraction=dialFraction(value);$('dial-fill').setAttribute('d',arc(fraction));const p=point(fraction);$('dial-marker').setAttribute('cx',p.x);$('dial-marker').setAttribute('cy',p.y);$('score').textContent=value<10?value.toLocaleString('en-US',{maximumFractionDigits:1}):Math.round(value).toLocaleString('en-US');$('score').style.fontSize=value>=10000?'42px':value>=1000?'52px':'';}
-function animateDial(to){cancelAnimationFrame(state.animation);$('dial-fill').style.visibility='';$('dial-marker').style.visibility='';const from=state.displayScore,start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(now){const progress=reduced?1:Math.min(1,(now-start)/850);paintDial(from+(to-from)*(1-(1-progress)**3));if(progress<1)state.animation=requestAnimationFrame(tick);else $('result-panel').setAttribute('aria-busy','false');}state.animation=requestAnimationFrame(tick);}
+function paintDial(value){state.displayScore=value;const fraction=dialFraction(value);$('dial-fill').setAttribute('d',arc(fraction));const p=point(fraction);$('dial-marker').setAttribute('cx',p.x);$('dial-marker').setAttribute('cy',p.y);const color=dialColor(value);$('dial-marker').setAttribute('stroke',color);$('result-panel').style.setProperty('--score-color',color);$('score').textContent=value<10?value.toLocaleString('en-US',{maximumFractionDigits:1}):Math.round(value).toLocaleString('en-US');$('score').style.fontSize=value>=10000?'42px':value>=1000?'52px':'';}
+function animateDial(to){cancelAnimationFrame(state.animation);$('dial-fill').style.visibility='';$('dial-colors').style.visibility='';$('dial-marker').style.visibility='';const from=state.displayScore,start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function tick(now){const progress=reduced?1:Math.min(1,(now-start)/850);paintDial(from+(to-from)*(1-(1-progress)**3));if(progress<1)state.animation=requestAnimationFrame(tick);else $('result-panel').setAttribute('aria-busy','false');}state.animation=requestAnimationFrame(tick);}
 function appendText(el,...parts){el.replaceChildren();for(const part of parts){if(typeof part==='string')el.append(document.createTextNode(part));else{const strong=document.createElement('strong');strong.textContent=part.bold;el.append(strong);}}}
 function updateAmount(){
  const home=cityLookup.get(state.home),destination=cityLookup.get(state.destination),input=$('amount'),amount=Number(input.value);
@@ -59,7 +67,7 @@ function renderEvidence(){
   $('route-source-details').append(section);
  }
  const without=compare(cityLookup.get(state.home),cityLookup.get(state.destination),false,state.custom.get(`${state.home}|${state.destination}|false`));
- $('rent-availability').textContent=result.kind==='custom'?'Using your own budgets for the selected housing setting.':without.score!==null?'A rent-free comparison is available for this route.':'No compatible rent-free figures for this route. No housing share is guessed.';
+ $('rent-availability').textContent=!state.rent&&without.score===null?'Rent-free data is unavailable for this route.':'';
  $('restore-rent').hidden=state.rent||state.score!==null;
 }
 
@@ -68,10 +76,10 @@ function calculate(animate=true){
  const route=$('route-label');route.replaceChildren();for(const [index,city] of [home,destination].entries()){if(index){const arrow=document.createElement('span');arrow.textContent='→';arrow.className='route-arrow';route.append(arrow);}const flag=document.createElement('span');flag.textContent=city.country.flag;flag.setAttribute('aria-hidden','true');const name=document.createElement('strong');name.textContent=city.name;route.append(flag,name);}
  $('amount-symbol').textContent=home.country.symbol;$('amount-code').textContent=home.country.currency;$('amount').setAttribute('aria-label',`Amount in ${home.country.currency}, your home currency`);$('destination-short').textContent=destination.name.toUpperCase();
  const positive=state.score!==null&&state.score>100.05,neutral=state.score!==null&&Math.abs(state.score-100)<.05;$('score-badge').textContent=scoreLabel(state.score);$('score-badge').className=`score-badge ${positive?'positive':neutral?'neutral':''}`;$('feels-amount').classList.toggle('positive',positive);
- $('result-heading').textContent=state.score===null?'We need a little more data.':state.result.kind==='country'&&neutral?'The same national estimate.':state.result.kind==='identity'?'Same city. Same feeling.':neutral?'A similar estimated feeling.':positive?'A little further. A little freer.':'Same money. A little less stretch.';
+
  $('gauge').setAttribute('aria-label',state.score===null?state.result.label:`Estimated MoneyFeel Index ${state.score.toFixed(1)}. ${scoreLabel(state.score)}. ${state.result.label}.`);
  $('data-badge').textContent='Sources & dates ↗';$('share-status').replaceChildren();renderEvidence();updateAmount();
- if(state.score===null){cancelAnimationFrame(state.animation);$('score').textContent='—';$('dial-fill').style.visibility='hidden';$('dial-marker').style.visibility='hidden';}else if(animate)animateDial(state.score);else{$('dial-fill').style.visibility='';$('dial-marker').style.visibility='';paintDial(state.score);}
+ if(state.score===null){cancelAnimationFrame(state.animation);$('score').textContent='—';$('dial-fill').style.visibility='hidden';$('dial-colors').style.visibility='hidden';$('dial-marker').style.visibility='hidden';}else if(animate)animateDial(state.score);else{$('dial-fill').style.visibility='';$('dial-colors').style.visibility='';$('dial-marker').style.visibility='';paintDial(state.score);}
 }
 for(const [prefix,prop] of [['origin','home'],['destination','destination']]){
  $(prefix+'-country').addEventListener('change',()=>{state[prop]=countryById.get($(prefix+'-country').value).cities[0].id;populateCities(prefix,state[prop]);calculate();});

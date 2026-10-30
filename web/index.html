@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#132c47">
+<meta name="description" content="Compare purchasing power between cities. Results in your home currency, with sources and dates.">
+<title>MoneyFeel — Purchasing power comparison</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=navy1"><script type="module" src="./app.js?v=navy1"></script>
+</head>
+<body>
+<header class="header wrap"><a class="brand" href="./" aria-label="MoneyFeel home"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M8 23V13l5 8 5-8 5 8 5-8v10" stroke="#132c47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MoneyFeel</a><nav aria-label="Main navigation"><button class="text-button" data-dialog="how-dialog">Method</button><button class="text-button" data-dialog="data-dialog">Sources &amp; dates ↗</button></nav></header>
+<main class="wrap">
+<div class="page-heading"><h1>Compare purchasing power.</h1></div>
+<section class="calculator" aria-label="Purchasing power calculator">
+<div class="journey-panel"><form id="comparison-form">
+<div class="location-block"><h2><span class="step-number">01</span>Money earned in</h2><div class="fields">
+<div class="field"><label for="origin-country">Country</label><div class="select-wrap"><span id="origin-flag" class="flag" aria-hidden="true"></span><select id="origin-country" required></select><span class="chevron" aria-hidden="true">⌄</span></div></div>
+<div class="field"><label for="origin-city">City</label><div class="select-wrap"><select id="origin-city" required></select><span class="chevron" aria-hidden="true">⌄</span></div></div>
+</div><div class="city-search"><label class="sr-only" for="origin-search">Search home cities</label><input id="origin-search" type="search" autocomplete="off" placeholder="Search cities"><span id="origin-search-status" role="status"></span></div></div>
+<div class="swap-line"><span></span><button class="swap" type="button" id="swap-button" aria-label="Swap home and destination cities" title="Swap cities">⇅</button><span></span></div>
+<div class="location-block"><h2><span class="step-number destination-step">02</span>Money spent in</h2><div class="fields">
+<div class="field"><label for="destination-country">Country</label><div class="select-wrap"><span id="destination-flag" class="flag" aria-hidden="true"></span><select id="destination-country" required></select><span class="chevron" aria-hidden="true">⌄</span></div></div>
+<div class="field"><label for="destination-city">City</label><div class="select-wrap"><select id="destination-city" required></select><span class="chevron" aria-hidden="true">⌄</span></div></div>
+</div><div class="city-search"><label class="sr-only" for="destination-search">Search destination cities</label><input id="destination-search" type="search" autocomplete="off" placeholder="Search cities"><span id="destination-search-status" role="status"></span></div></div>
+<div class="rent-row"><label for="include-rent">Include rent</label><input class="switch" id="include-rent" type="checkbox" role="switch" checked></div>
+<p class="rent-help" id="rent-availability"></p><button class="text-button restore-rent" type="button" id="restore-rent" hidden>Include rent to compare ↗</button>
+<button class="calculate-button" type="submit">Compare <span aria-hidden="true">↗</span></button>
+</form></div>
+<div class="result-panel" id="result-panel" aria-busy="false">
+<div class="result-top"><h2>MoneyFeel index</h2><button class="info-button" data-dialog="how-dialog" aria-label="About the MoneyFeel Index">i</button></div>
+<div class="route-label" id="route-label"></div>
+<div class="gauge" role="img" id="gauge" aria-label="MoneyFeel dial">
+<svg id="dial" viewBox="0 0 540 405" aria-hidden="true"><defs><mask id="dial-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="405"><path id="dial-fill" fill="none" stroke="white" stroke-width="24" stroke-linecap="round"/></mask><filter id="dot-shadow"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#78aead" flood-opacity=".35"/></filter></defs><path id="dial-track" fill="none" stroke="#294c63" stroke-width="20" stroke-linecap="round"/><g id="dial-spectrum" opacity=".22"></g><g id="dial-colors" mask="url(#dial-reveal)"></g><g id="dial-ticks"></g><g id="dial-labels"></g><circle id="dial-marker" r="9" fill="#d4ece9" stroke="#a68bd5" stroke-width="4" filter="url(#dot-shadow)"/></svg>
+<div class="gauge-center"><div class="score" id="score">—</div><div class="score-badge" id="score-badge">Loading data</div></div>
+</div>
+<div class="amount-card"><div class="amount-side"><label for="amount">Amount at home</label><div class="amount-input"><span id="amount-symbol">R$</span><input id="amount" type="number" inputmode="decimal" value="100" min="0.01" max="1000000000000" step="any" aria-label="Amount in your home currency"><span id="amount-code">BRL</span></div></div><span class="amount-arrow" aria-hidden="true">→</span><div class="amount-side"><span class="amount-label">Feels like in <span id="destination-short">LISBON</span></span><div class="feels-amount" id="feels-amount"></div></div></div>
+<p class="amount-error" id="amount-error" role="status"></p>
+<div class="result-copy" aria-live="polite" aria-atomic="true"><p id="result-description"></p></div>
+<div class="comparison-label"><span class="comparison-kind" id="comparison-kind">Loading data</span></div>
+<div class="evidence-cards" id="evidence-cards" aria-label="Data used for each location"></div>
+<div class="result-bottom"><button class="text-button data-badge" id="data-badge" data-dialog="data-dialog">Sources &amp; dates ↗</button><button class="text-button" id="share-button">Share comparison ↗</button></div><div id="share-status" role="status"></div>
+</div></section>
+<footer class="footer"><button class="text-button freshness" data-dialog="data-dialog"><span class="status-dot"></span><span id="last-checked">Data snapshot</span></button><span>100 = equal purchasing power</span></footer>
+</main>
+<dialog id="how-dialog" aria-labelledby="how-title"><div class="dialog-top"><h2 id="how-title">Method</h2><button class="close-button" aria-label="Close dialog">×</button></div>
+<div class="formula">Home price level ÷ destination price level × 100</div><p>100 means equal estimated purchasing power. Above 100, your money buys more at the destination. Below 100, it buys less.</p><p>The equivalent amount is always shown in your home currency.</p><p>The dial uses a split scale: 0–100 on the left and 100–500 on the right, keeping 100 at the top. Scores above 500 keep their actual value.</p><h3>Data selection</h3><p>Compatible official local data is preferred, followed by published city budgets, then national averages. Regional proxies and estimates are labeled. Different sources are not averaged into one basket.</p><p>International price levels and USD budgets already account for currencies. Local salaries and personal taxes are excluded.</p><h3>Rent</h3><p>Rent-free figures use published series, or a city budget minus its published outside-centre one-bedroom rent. Estimated totals are labeled. Missing rent figures are not guessed.</p></dialog>
+<dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-top"><h2 id="data-title">Sources &amp; dates</h2><button class="close-button" aria-label="Close dialog">×</button></div>
+<p id="refresh-details"></p><ul id="source-checks"></ul><p class="small-print">Data version: <span id="snapshot-date"></span>. Check dates and observation dates are different.</p><p id="comparison-note"></p><div id="route-source-details"></div>
+<details class="source-details"><summary>All sources &amp; licenses</summary><p id="coverage-summary"></p><p><span id="coverage-count"></span>. <span id="local-count"></span>. Groups overlap. GeoNames supplies geography, not prices.</p><div id="source-register"></div></details>
+<details class="budget-details"><summary>Use your own budgets</summary><p>Enter comparable monthly costs in each local currency and an exchange rate.</p><form id="custom-form"><div class="custom-fields"><label><span id="custom-origin-label">Home monthly cost</span><input id="custom-origin" type="number" min="0.01" max="1000000000000" step="any" required placeholder="e.g. 5000"></label><label><span id="custom-destination-label">Destination monthly cost</span><input id="custom-destination" type="number" min="0.01" max="1000000000000" step="any" required placeholder="e.g. 1500"></label></div><label class="fx-label"><span id="custom-fx-label">Exchange rate</span><input id="custom-fx" type="number" min="0.000000001" max="1000000000" step="any" required placeholder="Destination currency per 1 home currency"></label><p class="small-print" id="custom-rent-note"></p><button class="calculate-button" type="submit">Use my costs <span>↗</span></button></form><button class="text-button reset-data" id="reset-data">Use published data for this route</button><p class="small-print">Your budgets stay in this tab. Shared links include the route, amount and rent setting, and use published data. They don’t include private budgets.</p></details></dialog>
+</body></html>
