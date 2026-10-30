@@ -1,5 +1,5 @@
 import assert from'node:assert/strict';import{readFile}from'node:fs/promises';
-const manifest=JSON.parse(await readFile('dist/.openai/hosting.json','utf8'));assert.equal(manifest.project_id,'appgprj_6ae23ff0a2d08191b562d7a9e1a4b448');assert.ok(!manifest.static);assert.equal(manifest.r2.binding,'BUCKET');
+const manifest=JSON.parse(await readFile('dist/.openai/hosting.json','utf8'));assert.equal(manifest.project_id,'appgprj_6ae23ff0a2d08191b562d7a9e1a4b448');assert.ok(!manifest.static);assert.equal(manifest.r2,'BUCKET');
 const{default:worker}=await import('../dist/server/index.js');assert.equal(typeof worker.fetch,'function');
 const store=new Map();const BUCKET={async get(key){const value=store.get(key);return value?{etag:value.etag,json:async()=>JSON.parse(value.raw)}:null},async put(key,raw,options={}){const old=store.get(key);if(options.onlyIf?.etagMatches&&old?.etag!==options.onlyIf.etagMatches)return null;if(options.onlyIf instanceof Headers&&options.onlyIf.get('If-None-Match')==='*'&&old)return null;const item={raw:String(raw),etag:String(store.size+1)+'-'+String(raw).length};store.set(key,item);return{etag:item.etag}}};
 const request=(path,body)=>worker.fetch(new Request('https://moneyfeel.example'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{}),{BUCKET},{});
