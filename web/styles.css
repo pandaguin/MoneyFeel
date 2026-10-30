@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 #source-checks{font-size:11px;line-height:1.8;padding-left:18px;color:var(--muted)}#source-checks:empty{display:none}.score{color:color-mix(in srgb,var(--score-color) 55%,#d4ece9)}.feels-amount{color:color-mix(in srgb,var(--score-color) 55%,#d4ece9)}
+
+main.wrap{padding-top:24px}
