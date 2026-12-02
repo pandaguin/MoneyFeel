@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node scripts/preview.mjs",
     "test": "node --test tests/*.test.js",
-    "build": "node scripts/build_runtime.mjs"
+    "build": "node scripts/build_runtime.mjs",
+    "build:pages": "node scripts/build_pages.mjs"
   }
 }

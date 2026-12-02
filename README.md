@@ -42,3 +42,11 @@ Germany IW and UN ICSC observations were researched but are not published becaus
 Frontend source is in `web/`, updater adapters and HTTP/MCP endpoints in `worker/`. The build embeds frontend assets and the baseline fallback into `dist/server/index.js`. `.openai/hosting.json` declares the existing private Site, R2 binding and MCP capability.
 
 Writers rely on the existing owner-private Sites access boundary. Do not change this Site to public without adding independent owner authorization to its write operations. Site service tokens are acquired at run time and are never stored in source, prompts or browser code.
+
+## GitHub Pages
+
+Public site: https://pandaguin.github.io/MoneyFeel/
+
+`npm run build:pages` copies the calculator into `dist/pages`. Relative asset paths support the repository subdirectory. GitHub Actions tests and publishes every push to `main`, on manual runs, and Mondays at 06:00 UTC. Set `REFRESH_DATA=1` to refresh Nostos, World Bank, OECD and Eurostat during the build. The workflow loads the last published catalog first, retaining usable observations when sources fail. Dates and partial-refresh status remain visible.
+
+GitHub Pages serves static files only. The Worker and its private write/MCP routes are retained in source for the original Sites deployment, but are not included in the Pages artifact. Annual official series that require reviewed geography and basket checks still require reviewed source updates; the weekly Pages job does not claim to verify those annual releases.
